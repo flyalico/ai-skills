@@ -1,0 +1,35 @@
+## Spec del Skill: quarkus-rest-crud
+
+### 1. ¿Qué problema resuelve?
+El equipo repite siempre los mismos patrones para crear endpoints
+REST en Quarkus. Errores frecuentes: olvidar @Transactional en el
+PUT/DELETE, no usar Panache correctamente, respuestas HTTP sin
+los status codes correctos (201 en POST, 404 cuando no existe).
+
+### 2. ¿Cuándo se activa?
+- "creá un CRUD para la entidad X"
+- "necesito un REST para X"
+- "generá los endpoints de X"
+- "creá un recurso Quarkus para X"
+- "implementá operaciones CRUD en Quarkus"
+- "creá la API REST de X con Quarkus"
+
+### 3. ¿Qué produce?
+Para cada entidad solicitada, genera:
+- Clase entidad (con Panache)
+- Clase Resource con 5 endpoints REST
+- Fragmento de application.properties
+- Dependencias Maven necesarias
+
+### 4. ¿Qué pasa si falta información?
+- Si no se especifica el nombre de la entidad → preguntar
+- Si no se especifican los campos → generar con campos básicos
+  (id, nombre, descripción) y aclararlo
+- Si no se especifica la base de datos → asumir PostgreSQL
+
+### 5. ¿Cómo medimos que funcionó?
+- El código generado compila (sin errores de sintaxis)
+- Los 5 endpoints están presentes (GET all, GET by id, POST, PUT, DELETE)
+- El POST devuelve 201, el GET de inexistente devuelve 404
+- @Transactional está en PUT y DELETE
+- La config de application.properties es coherente con el código
