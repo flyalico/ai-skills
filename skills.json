@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "repository": {
+    "name": "Skills de IA - Mi Equipo",
+    "description": "Skills reutilizables para agentes IA"
+  },
+  "skills": [
+    {
+      "name": "quarkus-rest-crud",
+      "description": "Genera CRUD REST completo en Quarkus con Panache",
+      "path": "skills/quarkus-rest-crud",
+      "version": "1.0.0",
+      "tags": ["java", "quarkus", "rest", "crud", "panache"]
+    }
+  ]
+}
